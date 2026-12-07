@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfaro Real Estate - Memorandum of Sale Agreement</title>
+    <style>
+        p,
+        ul.cost-list li,
+        .section-heading,
+        .sub-heading,
+        .sig-block {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7f6;
+            margin: 0;
+            padding: 18px;
+            color: #1f2937;
+        }
+
+        .app-container {
+            display: flex;
+            gap: 20px;
+            max-width: 1450px;
+            margin: auto;
+            align-items: flex-start;
+        }
+
+        /* Editor Panel */
+        .editor-panel {
+            flex: 1;
+            background: #ffffff;
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            max-height: 92vh;
+            overflow-y: auto;
+            position: sticky;
+            top: 20px;
+        }
+
+        .editor-panel h2 {
+            margin: 0 0 14px 0;
+            color: #b8860b;
+            font-size: 20px;
+        }
+
+        .editor-section-title {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #64748b;
+            margin: 18px 0 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 8px 10px;
+            box-sizing: border-box;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-group textarea {
+            min-height: 64px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #b8860b;
+        }
+
+        .help-note {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .pdf-btn {
+            background: #b8860b;
+            color: #ffffff;
+            border: none;
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        .pdf-btn:hover {
+            background: #996f09;
+        }
+
+        .save-btn {
+            background: #1e293b;
+            color: #ffffff;
+            border: none;
+            padding: 11px 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 4px;
+        }
+
+        .save-btn:hover {
+            background: #0f172a;
+        }
+
+        .pdf-btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .status-msg {
+            font-size: 12px;
+            color: #15803d;
+            margin-top: 6px;
+            min-height: 16px;
+        }
+
+        /* Document Preview Panel */
+        .preview-panel {
+            flex: 1.6;
+            background: #ffffff;
+            padding: 48px 54px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            font-family: "Times New Roman", Times, serif;
+            font-size: 17px;
+            line-height: 1.55;
+            color: #000000;
+        }
+
+        .preview-panel [id^="out-"] {
+            font-weight: bold;
+        }
+
+        .logo-wrapper {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .logo-wrapper img {
+            max-width: 180px;
+            max-height: 140px;
+            height: auto;
+            display: inline-block;
+        }
+
+        .logo-placeholder-box {
+            display: none;
+            border: 1px dashed #94a3b8;
+            padding: 14px 20px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #475569;
+            background: #f8fafc;
+        }
+
+        .contract-title {
+            text-align: center;
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 17px;
+            margin: 12px 0 20px;
+        }
+
+        .section-heading {
+            font-weight: bold;
+            margin-top: 16px;
+            margin-bottom: 6px;
+        }
+
+        .sub-heading {
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 4px;
+        }
+
+        p {
+            margin: 0 0 10px 0;
+        }
+
+        ul.cost-list {
+            margin: 6px 0 12px 24px;
+            padding: 0;
+        }
+
+        ul.cost-list li {
+            margin-bottom: 6px;
+        }
+
+        .signature-section {
+            margin-top: 24px;
+        }
+
+        .sig-block {
+            break-inside: avoid;
+            page-break-inside: avoid;
+            margin-top: 18px;
+            margin-bottom: 22px;
+        }
+
+        .sig-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .witness-box img {
+            max-height: 85px;
+            width: auto;
+            display: inline-block;
+        }
+
+        .party-sig-slot {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin-left: auto;
+        }
+
+        .party-sig-slot img {
+            max-height: 68px;
+            max-width: 210px;
+            width: auto;
+            height: auto;
+            display: inline-block;
+            margin-bottom: -14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .party-sig-slot p {
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sig-line-meta {
+            margin-top: 8px;
+        }
+
+        .subdivision-page {
+            break-before: page;
+            page-break-before: always;
+            break-inside: avoid;
+            page-break-inside: avoid;
+            text-align: center;
+            padding-top: 8px;
+        }
+
+        .subdivision-page-title {
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .subdivision-page img {
+            max-width: 100%;
+            max-height: 8.6in;
+            width: auto;
+            height: auto;
+            display: inline-block;
+        }
+
+        .doc-page-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-top: 28px;
+            padding-top: 8px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 15px;
+        }
+
+        @media (max-width: 960px) {
+            .app-container {
+                flex-direction: column;
+            }
+
+            .editor-panel {
+                position: static;
+                max-height: none;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .preview-panel {
+                padding: 26px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        @media print {
+            @page {
+                margin: 0.6in;
+            }
+
+            html, body {
+                background: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            .editor-panel,
+            .btn-group,
+            .logo-placeholder-box {
+                display: none !important;
+            }
+
+            .app-container {
+                display: block !important;
+                max-width: none !important;
+                margin: 0 !important;
+            }
+
+            .preview-panel {
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                padding: 0.5in !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+
+            .doc-page-footer {
+                position: fixed;
+                bottom: 0.25in;
+                left: 0.5in;
+                right: 0.5in;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- LEFT SIDE: Editable Form -->
+    <div class="editor-panel">
+        <h2>Contract Editor (20K Template)</h2>
+
+        <div class="editor-section-title">Logo &amp; Stamp Images</div>
+
+        <div class="form-group">
+            <label for="in-logo-url">Alfaro Real Estate Logo Path / URL:</label>
+            <input type="text" id="in-logo-url" value="alfaro-logo.png" oninput="updateImages()">
+            <div class="help-note">Place your logo image next to this HTML file as <code>alfaro-logo.png</code> or paste a direct image URL.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="in-witness-url">Witness Signature / JP Stamp Image Path / URL:</label>
+            <input type="text" id="in-witness-url" value="witness-stamp.png" oninput="updateImages()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-vendor-sig-url">Vendor Signature Image Path / URL:</label>
+            <input type="text" id="in-vendor-sig-url" value="vendor-signature.png" oninput="updateImages()">
+            <div class="help-note">Place your vendor signature image next to this HTML file (e.g. <code>vendor-signature.png</code>) so it sits above the Vendor line.</div>
+        </div>
+
+        <div class="editor-section-title">Parties &amp; Property Details</div>
+
+        <div class="form-group">
+            <label for="in-date-text">Agreement Date:</label>
+            <input type="text" id="in-date-text" value="19th day of JANUARY, 2026" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-vendor-name">Vendor Name:</label>
+            <input type="text" id="in-vendor-name" value="ROBERTO CARLOS ALFARO" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-vendor-address">Vendor Address:</label>
+            <input type="text" id="in-vendor-address" value="6262 Monja Blanca Las Flores" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-client-name">Purchaser Full Name:</label>
+            <input type="text" id="in-client-name" value="JOHN DOE" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-client-address">Purchaser Address:</label>
+            <input type="text" id="in-client-address" value="ADDRESS, ADDRESS" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-contact">Contact #:</label>
+            <input type="text" id="in-contact" value="+" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-commitment">Commitment / Master Parcel Description:</label>
+            <textarea id="in-commitment" oninput="updateContract()">ALL THAT LOT parcel of land being Block No. 18, comprising 115.31 acres of land 
+                situated on the Western Highway, near Mile 38, Frank’s Eddy and Thrace Works area, Cayo District, more particularly delineated and described on Plan No. 1818, registered at the Office of the Commissioner of Lands and Surveys, City of Belmopan, Cayo District.</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="in-parcel">Parcel #:</label>
+            <input type="text" id="in-parcel" value="5" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-dimensions">Parcel Dimensions:</label>
+            <input type="text" id="in-dimensions" value="75ft x 120ft" oninput="updateContract()">
+        </div>
+
+        <div class="editor-section-title">Pricing &amp; Payment Terms</div>
+
+        <div class="form-group">
+            <label for="in-price-words">Total Price (Words):</label>
+            <input type="text" id="in-price-words" value="TWENTY THOUSAND" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-price-num">Total Price (BZ$ Numbers):</label>
+            <input type="text" id="in-price-num" value="20,000" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-deposit-words">Deposit (Words):</label>
+            <input type="text" id="in-deposit-words" value="TWO HUNDRED BZE CURRENCY." oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-deposit-num">Deposit (BZ$ Numbers):</label>
+            <input type="text" id="in-deposit-num" value="200" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-bank-info">Deposit Payment / Bank Account Details:</label>
+            <input type="text" id="in-bank-info" value="either by cash or a wire transfer to the Roberto Carlos Alfaro Atlantic Bank Acc. 2120008075" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-balance-words">Remaining Balance (Words):</label>
+            <input type="text" id="in-balance-words" value="NINETEEN THOUSAND EIGHT HUNDRED BZE CURRENCY" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-balance-num">Remaining Balance (BZ$ Numbers):</label>
+            <input type="text" id="in-balance-num" value="19,800" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-months-count">Number of Monthly Payments:</label>
+            <input type="text" id="in-months-count" value="99" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-monthly-words">Monthly Payment (Words):</label>
+            <input type="text" id="in-monthly-words" value="TWO HUNDRED DOLLARS" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-monthly-num">Monthly Payment (BZ$ Numbers):</label>
+            <input type="text" id="in-monthly-num" value="200" oninput="updateContract()">
+        </div>
+
+        <div class="editor-section-title">Completion &amp; Execution</div>
+
+        <div class="form-group">
+            <label for="in-completion">Completion Date (Section 5A):</label>
+            <input type="text" id="in-completion" value="APRIL 2030" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-witness-name">Witness / Justice of the Peace Name:</label>
+            <input type="text" id="in-witness-name" value="Valentin Ortiz" oninput="updateContract()">
+        </div>
+
+        <div class="form-group">
+            <label for="in-sign-year">Signature Block Year:</label>
+            <input type="text" id="in-sign-year" value="2026" oninput="updateContract()">
+        </div>
+
+        <div class="btn-group">
+            <button type="button" class="pdf-btn" id="pdf-btn" onclick="downloadPdf()">Download PDF</button>
+            <button type="button" class="save-btn" onclick="downloadHtmlCopy()">Download Edited HTML</button>
+        </div>
+        <div id="status-msg" class="status-msg"></div>
+    </div>
+
+    <!-- RIGHT SIDE: Editable Live Contract Preview -->
+    <div class="preview-panel" id="contract-preview">
+        <div class="logo-wrapper">
+            <img id="out-logo-img" src="alfaro-logo.png" alt="Alfaro Real Estate Logo" onerror="handleImgError(this, 'logo-fallback')">
+            <div id="logo-fallback" class="logo-placeholder-box">
+                <strong>ALFARO REAL ESTATE LOGO</strong><br>
+                Save your logo image as <code>alfaro-logo.png</code> in the same folder or enter its path in the editor.
+            </div>
+        </div>
+
+        <div class="contract-title"><h4>MEMORANDUM OF SALE AGREEMENT</h4></div>
+
+        <p>
+            THIS MEMORANDUM OF SALE AGREEMENT is made this <span id="out-date-text"></span> BETWEEN <span id="out-vendor-name"></span> of <span id="out-vendor-address"></span> (Hereinafter called “the Vendor”) and <span id="out-client-name"></span> OF <span id="out-client-address"></span>. (hereinafter called “the purchaser”). Contact# <span id="out-contact"></span>
+        </p>
+        <div class="section-heading"><h4>COMMITMENT</h4></div>
+        <p id="out-commitment"></p>
+
+        <p>
+            ALL THAT piece of land, hereinafter referred to as "the Property," consisting of:<br>
+            PARCEL #<span id="out-parcel"></span> comprising OF <span id="out-dimensions"></span>
+        </p>
+
+        <p>The consideration and terms of this agreement is as follows:</p>
+
+        <p>
+            The total purchase price for the aforementioned property is: <span id="out-price-words"></span> (BZ $<span id="out-price-num"></span>)
+        </p>
+
+        <p>
+            The purchase price in the amount of <span id="out-price-words-2"></span> (BZ $<span id="out-price-num-2"></span>) is to be disbursed as follows:
+        </p>
+
+        <p>
+            The purchaser is to make a non-refundable deposit of <span id="out-deposit-words"></span> (BZ $ <span id="out-deposit-num"></span>) <span id="out-bank-info"></span>
+        </p>
+
+        <p>
+            The remaining <span id="out-balance-words"></span> (BZ $ <span id="out-balance-num"></span>) will be paid in <span id="out-months-count"></span> equal MONTHLY payments of <span id="out-monthly-words"></span> each OF. (BZ $ <span id="out-monthly-num"></span>) to cancel the FINAL BALANCE.
+        </p>
+         &nbsp;
+        <div class="section-heading"><h4>1. GOVERNING LAW</h4></div>
+        <p>
+            A. This Agreement shall be governed by, construed, and enforced in accordance with the laws of Belize, and the parties irrevocably submit to the exclusive jurisdiction of the Courts of Belize
+        </p>
+
+        <div class="section-heading"><h4>2. DISPUTE RESOLUTION</h4></div>
+        <p>
+            A. Any dispute, controversy, or claim arising out of or relating to this Agreement, or the breach, termination, or validity thereof, shall first be submitted to mediation in Belize, with a mutually agreed-upon mediator. If the dispute cannot be settled through mediation within sixty (60) days, the matter shall then be submitted to binding arbitration in Belize, in accordance with the Arbitration Act of Belize. The prevailing party in any arbitration or legal proceeding shall be entitled to recover its reasonable attorney’s fees and costs.
+        </p>
+
+        <div class="section-heading"><h4>3. INCUMBRANCE/LIENS:</h4></div>
+        <p>
+            A. The property shall be conveyed free and clear of all liens, encumbrances, and claims, with good and marketable title delivered to the Buyer.
+        </p>
+
+        <div class="section-heading"><h4>4. PROPERTY TAXES:</h4></div>
+        <p>
+            A. All property taxes accruing up to the date of completion, shall be the responsibility of the Vendor.
+        </p>
+
+        <div class="section-heading"><h4>5. COMPLETION:</h4></div>
+        <p>
+            A. On <span id="out-completion"></span> or on such other date as may be mutually agreed upon in writing by the Vendor and the Purchaser, the Vendor shall execute the instrument of transfer for the property in favour of the Purchaser or their nominee, free and clear of all liens and encumbrances.
+        </p>
+
+        <div class="section-heading"><h4>6. COST EXPENSES:</h4></div>
+        <p>
+            The Purchaser shall be responsible for the following payments to the Government of Belize upon closing and transfer of title:
+        </p>
+        <ul class="cost-list">
+            <li><strong>Stamp Duty</strong> – Payable at a rate of 5% of the purchase price, with the first BZ$20,000 exempt, or such rate as may be prescribed by the Lands Department at the time of transfer.</li>
+            <li><strong>Registration Fee</strong> – As required by the Lands Department.</li>
+            <li><strong>New Title Issuance Fee</strong> – For the processing and issuance of the new Certificate of Title.</li>
+        </ul>
+
+        <div class="section-heading"><h4>7. POSSESSIONS</h4></div>
+
+        <div class="sub-heading">A. Possession and Development:</div>
+        <p>
+            I. The Purchaser shall be granted immediate physical possession and use of the Property upon the signing of this Agreement. From this date, the Purchaser may commence development activities (including building and fencing), provided that all activities strictly comply with Section (a) of the Special Conditions and applicable Belizean law. This right is granted prior to the transfer of legal title.
+        </p>
+
+        <div class="sub-heading">B. Instrument of Transfer Delivery:</div>
+        <p>
+            For the purposes of this Agreement, the "Instrument of Transfer" means the appropriate document for legal title in Belize (either a Deed of Conveyance or a Land Certificate Transfer).<br>
+            The Seller is obligated to deliver the duly executed Instrument of Transfer, free of all liens and encumbrances, only after the Purchaser has made full and final payment of the total purchase price.<br>
+            <strong>Full Upfront Payment:</strong> Delivery shall occur within a maximum of twenty-four (24) months from the date of full payment.<br>
+            <strong>Payment Plan:</strong> Delivery shall occur immediately upon the final settlement of the agreed payment plan.
+        </p>
+
+        <div class="section-heading"><h4>8. ATTORNEY'S COST SPECIAL CONDITIONS:</h4></div>
+
+        <div class="sub-heading">A. Attorney's Fees and Costs</div>
+        <p>
+            I. The Purchaser shall be responsible for and bear all legal costs associated with this Agreement, including the preparation and execution of this Memorandum of Sale Agreement and the subsequent transfer Instrument of Transfer, up to a maximum of Five Hundred Dollars (BZ $500.00), unless otherwise agreed upon by the parties in writing. Any additional legal fees incurred by the Seller as a result of the Purchaser's default shall be borne entirely by the Purchaser.
+        </p>
+
+        <div class="sub-heading">B. Termination Due to Non-Payment (Purchaser Default)</div>
+        <p>
+            The Seller has the right to immediately terminate this Agreement if the Purchaser fails to make a scheduled payment and does not remedy the failure within the grace period specified below.<br>
+            <strong>Grace Period and Fees:</strong> If a payment is missed, the Purchaser is granted a five calendar day grace period without penalty. If payment is still not received, a late fee of Fifty Dollars (BZD $50.00) is immediately due and payable.
+            <strong>Forfeiture and Reversion:</strong>If the Purchaser fails to make payments for three (3) consecutive months, the Seller may terminate this Agreement. Upon termination, all payments and deposits made shall be forfeited and retained by the Seller as liquidated damages, and ownership of the Property shall revert immediately to the Seller. This clause does not apply if the full purchase price has been paid.
+        </p>
+
+        <div class="sub-heading">C. Termination Upon Purchaser's Death</div>
+        <p>
+            In the event the Purchaser dies before the completion of the terms of this Agreement, the Purchaser's estate or authorized representative may elect one of the following options:<br>
+            <strong>Assumption of Agreement:</strong> Continue the Agreement and pay the outstanding balance in accordance with its terms; OR<br>
+            <strong>Termination and Partial Refund:</strong> Terminate the Agreement, in which case fifty percent (50%) of all principal payments made to date shall be refunded only after the Seller has resold the property.This refund shall be calculated solely on the original purchase price and exclude any value attributable to improvements or investments made by the Purchaser.
+        </p>
+
+        <div class="sub-heading">D. Termination by Mutual Consent</div>
+        <p>
+            I.This Agreement may be terminated at any time by the express written consent of both the Seller and the Purchaser. In the event of such termination, the parties shall execute a separate Mutual Release Agreement detailing the distribution of payments and disposition of the Property.
+        </p>
+
+        <div class="section-heading"><h4>9. TIME OF ESSENCE AND VENDOR'S WARRANTIES</h4></div>
+        <p><strong>TIME SHALL BE OF the ESSENCE OF THIS AGREEMENT</strong></p>
+        <p><strong>The VENDOR HEREBY REPRESENTS AND WARRANTS TO THE PURCHASER THAT:</strong></p>
+
+        <div class="sub-heading">A. Title Status and Encumbrances</div>
+        <p>
+            The Vendor guarantees that as of the execution date of this Agreement, the following conditions are true regarding the Property:<br>
+            <strong>Taxes and Rates:</strong> There are no outstanding property taxes or fire rates owing on the Property.<br>
+            <strong>Clear Title:</strong> The Vendor is able to procure unencumbered, perfect, clean, good, and marketable legal and beneficial fee simple title to the Property, free and clear of all liens, charges, and encumbrances.<br>
+            <strong>Restrictive Conditions:</strong>There are no restrictive covenants, rights of common,or rights appurtenant to or over the Property.<br>
+            <br><br><strong>Legal Disputes:</strong> To the best of the Vendor's knowledge, there are no legal actions, suits, or proceedings pending or threatened against or affecting the Property before any authority or tribunal.<br>
+            <strong>Eminent Domain:</strong>To the best of the Vendor's knowledge and belief,there is no pending or threatened compulsory acquisition or exercise of eminent domain affecting any portion of the Property.
+        </p>
+
+        <div class="sub-heading">B. Physical Possession and Access</div>
+        <p>
+            I. The Vendor represents and warrants that:<br>
+            <strong>Adverse Possession:</strong>There is no person in adverse possession of the Property or any part thereof,nor has any person encroached upon, trespassed, or is currently trespassing on the Property.<br>
+            <strong>Vacant Possession:</strong> The Property is being sold with vacant possession, and to the best of the Vendor's knowledge, there are no disputes with any neighbouring property owners regarding boundary lines, fences, or encroachments.<br>
+            <strong>Utilities:</strong> Utilities are accessible in the area; however, the land is sold on an "as-is" basis, and the Seller shall bear no responsibility for the installation or connection of utilities within the subdivision.
+        </p>
+
+        <div class="sub-heading">C. Restriction on Transfer (Assignment)</div>
+        <p>
+            I. The Purchaser shall not transfer, assign, mortgage, or sell the agreed parcel, whether in whole or in part, prior to the full satisfaction and maturity of this Sale Agreement and the delivery of the Instrument of Transfer.
+        </p>
+
+        <br><br><br><br><br><br><br><br>
+        <div class="signature-section">
+            <p><strong>IN WITNESS WHEREOF</strong> THE PARTIES hereto have hereunto set their hands and seals day and year first before written.</p>
+
+            <div class="sig-block">
+                <p>
+                    SIGNED SEALED and DELIVERED by <strong><span id="out-client-name-sign"></span></strong><br>
+                    In the presence of <span id="out-witness-name-1"></span>
+                    <br><br><br><br>
+                </p>
+                <div class="sig-row">
+                    <div class="witness-box">
+                        <img class="out-witness-img" src="witness-stamp.png" alt="Witness Signature and Justice of the Peace Stamp" onerror="this.style.display='none'">
+                    </div>
+                    <p>&emsp; &emsp; &emsp;__________________________(Buyer)</p>
+                </div>
+                <div class="sig-line-meta">
+                    Witness &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DATE: <span class="out-sign-year"></span>
+                </div>
+            </div>
+
+            <div class="sig-block">
+                <p>
+                    SIGNED SEALED and DELIVERED BY <strong><span id="out-vendor-name-sign"></span></strong><br>
+                    In the presence of <span id="out-witness-name-2"></span>
+                    <br><br><br><br>
+                </p>
+                <div class="sig-row">
+                    <div class="witness-box">
+                        <img class="out-witness-img" src="witness-stamp.png" alt="Witness Signature and Justice of the Peace Stamp" onerror="this.style.display='none'">
+                    </div>
+                    <div class="party-sig-slot">
+                        <img class="out-vendor-sig-img" src="vendor-signature.png" alt="Vendor Signature" onerror="this.style.display='none'">
+                        <p>&emsp; &emsp;__________________________(Vendor)</p>
+                    </div>
+                </div>
+                <div class="sig-line-meta">
+                    Witness &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; DATE: <span class="out-sign-year"></span>
+                </div>
+            </div>
+        </div>
+        <div class="subdivision-page">
+            <div class="subdivision-page-title">SUBDIVISION LOT LAYOUT PLAN</div>
+            <img id="out-subdivision-img" src="subdivisons-15.png" alt="Subdivision Lot Layout Map" onerror="this.style.display='none'">
+        </div>
+        <div class="doc-page-footer">
+            <span><em>Buyer/s initials</em> _________</span>
+            <span><em>Seller/s initials</em> _____<span id="out-seller-initials">R.C.A</span>_____</span>
+        </div>
+    </div>
+</div>
+
+<script>
+function setText(id, value) {
+    const el = document.getElementById(id);
+    if (el) {
+        el.textContent = value;
+    }
+}
+
+function setStatus(msg) {
+    const el = document.getElementById('status-msg');
+    if (el) {
+        el.textContent = msg;
+    }
+}
+
+function handleImgError(imgEl, fallbackId) {
+    imgEl.style.display = 'none';
+    const fallback = document.getElementById(fallbackId);
+    if (fallback) {
+        fallback.style.display = 'inline-block';
+    }
+}
+
+function updateImages() {
+    const logoUrl = document.getElementById('in-logo-url').value.trim();
+    const witnessUrl = document.getElementById('in-witness-url').value.trim();
+    const vendorSigUrl = document.getElementById('in-vendor-sig-url').value.trim();
+
+    const logoImg = document.getElementById('out-logo-img');
+    const logoFallback = document.getElementById('logo-fallback');
+    if (logoFallback) {
+        logoFallback.style.display = 'none';
+    }
+    logoImg.style.display = 'inline-block';
+    logoImg.src = logoUrl;
+
+    document.querySelectorAll('.out-witness-img').forEach((img) => {
+        img.style.display = witnessUrl ? 'inline-block' : 'none';
+        if (witnessUrl) {
+            img.src = witnessUrl;
+        }
+    });
+
+    document.querySelectorAll('.out-vendor-sig-img').forEach((img) => {
+        img.style.display = vendorSigUrl ? 'inline-block' : 'none';
+        if (vendorSigUrl) {
+            img.src = vendorSigUrl;
+        }
+    });
+}
+
+function updateContract() {
+    const dateText = document.getElementById('in-date-text').value;
+    const vendorName = document.getElementById('in-vendor-name').value;
+    const vendorAddress = document.getElementById('in-vendor-address').value;
+    const clientName = document.getElementById('in-client-name').value;
+    const clientAddress = document.getElementById('in-client-address').value;
+    const contact = document.getElementById('in-contact').value;
+    const commitment = document.getElementById('in-commitment').value;
+    const parcel = document.getElementById('in-parcel').value;
+    const dimensions = document.getElementById('in-dimensions').value;
+
+    const priceWords = document.getElementById('in-price-words').value;
+    const priceNum = document.getElementById('in-price-num').value;
+    const depositWords = document.getElementById('in-deposit-words').value;
+    const depositNum = document.getElementById('in-deposit-num').value;
+    const bankInfo = document.getElementById('in-bank-info').value;
+    const balanceWords = document.getElementById('in-balance-words').value;
+    const balanceNum = document.getElementById('in-balance-num').value;
+    const monthsCount = document.getElementById('in-months-count').value;
+    const monthlyWords = document.getElementById('in-monthly-words').value;
+    const monthlyNum = document.getElementById('in-monthly-num').value;
+
+    const completion = document.getElementById('in-completion').value;
+    const witnessName = document.getElementById('in-witness-name').value;
+    const signYear = document.getElementById('in-sign-year').value;
+
+    setText('out-date-text', dateText);
+    setText('out-vendor-name', vendorName);
+    setText('out-vendor-address', vendorAddress);
+    setText('out-client-name', clientName);
+    setText('out-client-address', clientAddress);
+    setText('out-contact', contact);
+    setText('out-commitment', commitment);
+    setText('out-parcel', parcel);
+    setText('out-dimensions', dimensions);
+
+    setText('out-price-words', priceWords);
+    setText('out-price-num', priceNum);
+    setText('out-price-words-2', priceWords);
+    setText('out-price-num-2', priceNum);
+
+    setText('out-deposit-words', depositWords);
+    setText('out-deposit-num', depositNum);
+    setText('out-bank-info', bankInfo);
+    setText('out-balance-words', balanceWords);
+    setText('out-balance-num', balanceNum);
+    setText('out-months-count', monthsCount);
+    setText('out-monthly-words', monthlyWords);
+    setText('out-monthly-num', monthlyNum);
+
+    setText('out-completion', completion);
+    setText('out-client-name-sign', clientName);
+    setText('out-vendor-name-sign', vendorName);
+    setText('out-witness-name-1', witnessName);
+    setText('out-witness-name-2', witnessName);
+
+    document.querySelectorAll('.out-sign-year').forEach((el) => {
+        el.textContent = signYear;
+    });
+}
+
+function loadWatermarkImage(src) {
+    return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth;
+            canvas.height = img.naturalHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imageData.data;
+
+            // Knock out white / near-white background pixels
+            for (let i = 0; i < data.length; i += 4) {
+                const r = data[i];
+                const g = data[i + 1];
+                const b = data[i + 2];
+                if (r > 242 && g > 242 && b > 242) {
+                    data[i + 3] = 0;
+                }
+            }
+
+            ctx.putImageData(imageData, 0, 0);
+            resolve({
+                dataUrl: canvas.toDataURL('image/png'),
+                ratio: img.naturalHeight / img.naturalWidth
+            });
+        };
+        img.onerror = () => resolve(null);
+        img.src = src;
+    });
+}
+
+async function downloadPdf() {
+    const btn = document.getElementById('pdf-btn');
+    const source = document.getElementById('contract-preview');
+
+    if (typeof html2pdf === 'undefined') {
+        setStatus('PDF library could not load. Please check your internet connection and try again.');
+        return;
+    }
+
+    const clientSlug = (document.getElementById('in-client-name').value || 'contract')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+
+    const sellerInitials = (document.getElementById('out-seller-initials')?.textContent || 'R.C.A').trim();
+
+    const clone = source.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.style.cssText = 'width:7.3in; max-width:7.3in; padding:0; margin:0; box-shadow:none; border-radius:0; background:#fff; flex:none;';
+    clone.querySelectorAll('.logo-placeholder-box, .doc-page-footer').forEach((el) => el.remove());
+
+    clone.querySelectorAll('img').forEach((img) => {
+        const isHidden = window.getComputedStyle(img).display === 'none' || img.style.display === 'none';
+        if (isHidden || !img.complete || img.naturalWidth === 0) {
+            img.remove();
+        }
+    });
+
+    const options = {
+        margin: [0.6, 0.6, 0.75, 0.6],
+        filename: `memorandum-of-sale-${clientSlug || 'copy'}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0 },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' },
+        pagebreak: { mode: ['css', 'legacy'], avoid: ['.sig-block', '.section-heading', '.sub-heading', '.subdivision-page'] }
+    };
+
+    btn.disabled = true;
+    btn.textContent = 'Generating PDF...';
+    setStatus('');
+
+    try {
+        const worker = html2pdf().set(options).from(clone).toPdf();
+        const pdf = await worker.get('pdf');
+        const totalPages = pdf.internal.getNumberOfPages();
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        pdf.setFont('times', 'italic');
+        pdf.setFontSize(11);
+        pdf.setTextColor(0, 0, 0);
+
+        const yPos = pageHeight - 0.38;
+        const leftX = 0.6;
+        const rightText = `Seller/s initials _____${sellerInitials}_____`;
+        const wmImg = await loadWatermarkImage('watermark-logo.png');
+
+        for (let i = 1; i <= totalPages; i++) {
+            pdf.setPage(i);
+            if (wmImg && wmImg.dataUrl) {
+                const wmWidth = 5.2; // inches
+                const wmHeight = wmWidth * wmImg.ratio;
+                const wmX = (pageWidth - wmWidth) / 2;
+                const wmY = (pageHeight - wmHeight) / 2;
+
+                pdf.saveGraphicsState();
+                pdf.setGState(new pdf.GState({ opacity: 0.25 }));
+                pdf.addImage(wmImg.dataUrl, 'PNG', wmX, wmY, wmWidth, wmHeight);
+                pdf.restoreGraphicsState();
+            }
+            pdf.text('Buyer/s initials _________', leftX, yPos);
+            pdf.text(rightText, pageWidth - 0.6, yPos, { align: 'right' });
+        }
+
+        await worker.save();
+        setStatus('PDF downloaded.');
+    } catch (err) {
+        console.error(err);
+        setStatus('Could not create the PDF. Check the console (F12) for details.');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Download PDF';
+    }
+}
+
+function downloadHtmlCopy() {
+    const clientSlug = (document.getElementById('in-client-name').value || 'contract')
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+
+    const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `memorandum-of-sale-${clientSlug || 'copy'}.html`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    setStatus('Downloaded HTML copy.');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateContract();
+    updateImages();
+});
+</script>
+
+</body>
+</html>
